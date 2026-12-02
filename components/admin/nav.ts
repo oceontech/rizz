@@ -8,6 +8,7 @@ import {
   House,
   LayoutGrid,
   Megaphone,
+  Radar,
   MessageCircle,
   MapPin,
   Settings,
@@ -33,6 +34,7 @@ export type Secao =
   | "promocoes"
   | "fidelidade"
   | "whatsapp"
+  | "pixel"
   | "contato"
   | "equipe"
   | "conta"
@@ -71,6 +73,7 @@ export const NAV: ItemNav[] = ([
   { href: "/admin/configuracoes/equipe", rotulo: "Equipe e acessos", curto: "Equipe", Icone: Users, secao: "equipe", grupo: "rodape", pai: "/admin/configuracoes", aba: "Equipe", area: "equipe" },
   { href: "/admin/selos", rotulo: "Selos", curto: "Selos", Icone: Award, secao: "selos", grupo: "rodape", pai: "/admin/configuracoes", area: "configuracoes" },
   { href: "/admin/whatsapp", rotulo: "WhatsApp", curto: "WhatsApp", Icone: MessageCircle, secao: "whatsapp", grupo: "rodape", pai: "/admin/configuracoes", area: "configuracoes" },
+  { href: "/admin/configuracoes/pixel", rotulo: "Pixel da Meta", curto: "Pixel", Icone: Radar, secao: "pixel", grupo: "rodape", pai: "/admin/configuracoes", aba: "Pixel", area: "configuracoes" },
   { href: "/admin/configuracoes/conta", rotulo: "Minha conta", curto: "Conta", Icone: UserRound, secao: "conta", grupo: "rodape", pai: "/admin/configuracoes" },
 ] satisfies ItemNav[]).filter((n) => FIDELIDADE_ATIVA || n.area !== "fidelidade");
 

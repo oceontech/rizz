@@ -200,13 +200,14 @@ export async function resumoConfiguracoes() {
       return 0;
     }
   };
-  const [pessoas, convites, selos, whatsapp] = await Promise.all([
+  const [pessoas, convites, selos, whatsapp, pixel] = await Promise.all([
     n(sql`select count(*)::int as n from admin_usuarios where ativo`),
     n(sql`select count(*)::int as n from admin_convites where tipo = 'convite' and usado_em is null and revogado_em is null and expira_em > now()`),
     n(sql`select count(*)::int as n from selos`),
     n(sql`select (coalesce((valor->>'ativo')::boolean, false))::int as n from configuracoes where chave = 'whatsapp'`),
+    n(sql`select (coalesce((valor->>'ativo')::boolean, false) and coalesce(valor->>'id', '') <> '')::int as n from configuracoes where chave = 'pixel'`),
   ]);
-  return { pessoas, convites, selos, whatsappAtivo: whatsapp === 1 };
+  return { pessoas, convites, selos, whatsappAtivo: whatsapp === 1, pixelAtivo: pixel === 1 };
 }
 
 export type ResumoConfiguracoes = Awaited<ReturnType<typeof resumoConfiguracoes>>;

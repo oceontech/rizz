@@ -6,7 +6,10 @@ import "./reserva.css";
 import Logo from "@/components/brand/Logo";
 import { ProvedorMovimento } from "@/components/sistema/movimento/provedor-movimento";
 import ConteudoSite from "@/components/ConteudoSite";
+import PixelMeta from "@/components/PixelMeta";
 import { carregarConteudo } from "@/lib/conteudo-servidor";
+import { pixelDoSite } from "@/lib/dados";
+import { apiConversoesLigada } from "@/lib/pixel-servidor";
 import { site } from "@/lib/site";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
@@ -38,7 +41,7 @@ export const viewport: Viewport = {
  */
 export default async function ReservaLayout({ children }: { children: React.ReactNode }) {
   // Horários (turnos da reserva) e contato salvos no painel.
-  const conteudo = await carregarConteudo();
+  const [conteudo, pixel, pixelServidor] = await Promise.all([carregarConteudo(), pixelDoSite(), apiConversoesLigada()]);
   return (
     <html lang="pt-BR" className={`${geist.variable} ${cormorant.variable} h-full`}>
       <body className="min-h-full">
@@ -61,6 +64,7 @@ export default async function ReservaLayout({ children }: { children: React.Reac
           </header>
           <ConteudoSite valor={conteudo}>{children}</ConteudoSite>
         </ProvedorMovimento>
+        <PixelMeta config={pixel} servidor={pixelServidor} />
       </body>
     </html>
   );

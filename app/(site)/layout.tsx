@@ -16,7 +16,9 @@ import Header from "@/components/layout/Header";
 import PopupPromocional from "@/components/promo/PopupPromocional";
 import { SelosProvider } from "@/components/ui/Selos";
 import { resumoAvaliacoes } from "@/data/reviews";
-import { avisoDoSite, promocoesDoSite, selosDoSite } from "@/lib/dados";
+import { avisoDoSite, pixelDoSite, promocoesDoSite, selosDoSite } from "@/lib/dados";
+import PixelMeta from "@/components/PixelMeta";
+import { apiConversoesLigada } from "@/lib/pixel-servidor";
 import ConteudoSite from "@/components/ConteudoSite";
 import { carregarConteudo } from "@/lib/conteudo-servidor";
 import { openingHoursSpecification, specialOpeningHoursSpecification } from "@/lib/hours";
@@ -124,7 +126,14 @@ const dadosEstruturados = () => ({
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   // Publicados pelo painel (/admin). Cacheados com tag: o painel invalida.
-  const [aviso, promocoes, selos, conteudo] = await Promise.all([avisoDoSite(), promocoesDoSite(), selosDoSite(), carregarConteudo()]);
+  const [aviso, promocoes, selos, conteudo, pixel, pixelServidor] = await Promise.all([
+    avisoDoSite(),
+    promocoesDoSite(),
+    selosDoSite(),
+    carregarConteudo(),
+    pixelDoSite(),
+    apiConversoesLigada(),
+  ]);
   const avisoAtivo = aviso.ativo && aviso.texto.trim() ? aviso : null;
 
   return (
@@ -176,6 +185,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           />
         </BootProvider>
         </ConteudoSite>
+
+        <PixelMeta config={pixel} servidor={pixelServidor} />
 
         <script
           type="application/ld+json"

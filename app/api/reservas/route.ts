@@ -6,6 +6,8 @@ import { normalizarTelefone } from "@/lib/admin/formato";
 import { sql } from "@/lib/db";
 import { OCASIOES, precisaAprovacao } from "@/lib/reservas/regras";
 import { horariosDisponiveis, livresNoHorario, novoCodigo } from "@/lib/reservas/servidor";
+import { enviarConversao, visitanteDa } from "@/lib/pixel-servidor";
+import { site } from "@/lib/site";
 import { avisarReserva } from "@/lib/whatsapp/avisos";
 
 const esquema = z.object({
@@ -71,5 +73,19 @@ export async function POST(req: Request) {
   }
 
   after(() => avisarReserva(Number(nova.id), "nova"));
+  // Reserva feita para a API de Conversões, com o mesmo id do evento do navegador.
+  const urlReserva = req.headers.get("referer") ?? `${site.url}/reservas`;
+  const visitante = visitanteDa(req, urlReserva);
+  after(() =>
+    enviarConversao({
+      evento: "Schedule",
+      id: `reserva-${codigo}`,
+      pagina: "reservas",
+      url: urlReserva,
+      visitante,
+      telefone: d.telefone,
+      dados: { content_name: "Reserva", num_pessoas: d.pessoas },
+    }),
+  );
   return Response.json({ ok: true, codigo, status });
 }
