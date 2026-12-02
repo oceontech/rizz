@@ -16,7 +16,7 @@ export const AREAS = [
   { id: "site", rotulo: "Página inicial e promoções", descricao: "Destaques da home, promoções e pop-up." },
   { id: "fidelidade", rotulo: "Fidelidade", descricao: "Clientes, pontos e recompensas." },
   { id: "horarios", rotulo: "Horários e contato", descricao: "Semana, feriados, rodízio, telefone e endereço." },
-  { id: "configuracoes", rotulo: "Aviso, selos e WhatsApp", descricao: "Barra de aviso do site, selos dos pratos e mensagens automáticas." },
+  { id: "configuracoes", rotulo: "Aviso, selos, WhatsApp e Pixel", descricao: "Barra de aviso do site, selos dos pratos, mensagens automáticas e Pixel da Meta." },
   { id: "equipe", rotulo: "Equipe e acessos", descricao: "Convidar pessoas, mudar acessos e remover." },
 ] as const;
 

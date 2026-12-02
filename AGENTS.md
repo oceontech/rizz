@@ -13,7 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Site do restaurante Rizz Cucina & Vino (Espírito Santo do Pinhal/SP), cliente da Oceon. Tem duas partes:
 
 - **Site público:** home com cenas de scroll, cardápio, carta de vinhos, avaliações, **reservas online** e privacidade.
-- **Painel `/admin`:** reservas (com o selo de conexão do WhatsApp), cardápio (aba Menu executivo), carta de vinhos, horários/rodízio/contato, página inicial do site, promoções/pop-up e configurações (abas Selos e WhatsApp). A fidelidade **não existe ainda**: está desligada por `FIDELIDADE_ATIVA` em `lib/recursos.ts`, e nada dela aparece no site nem no painel (o código fica guardado para quando for lançada). Subpáginas viram abas pelo campo `pai` em `components/admin/nav.ts`; os endereços não mudam.
+- **Painel `/admin`:** reservas (com o selo de conexão do WhatsApp), cardápio (aba Menu executivo), carta de vinhos, horários/rodízio/contato, página inicial do site, promoções/pop-up e configurações (abas Selos, WhatsApp e Pixel da Meta). A fidelidade **não existe ainda**: está desligada por `FIDELIDADE_ATIVA` em `lib/recursos.ts`, e nada dela aparece no site nem no painel (o código fica guardado para quando for lançada). Subpáginas viram abas pelo campo `pai` em `components/admin/nav.ts`; os endereços não mudam.
 
 O estado atual e o que falta fazer estão em [`docs/ESTADO.md`](docs/ESTADO.md). **Leia esse arquivo antes de começar.**
 
@@ -94,7 +94,7 @@ docs/                ESTADO.md (estado e pendências), reservas.md, COPY-RIZZ.md
 ENTREGA.md, PLANO.md histórico da v2 do site (decisões de design e animação); não é o estado atual
 ```
 
-Convenções do código: nomes em português (`salvarReserva`, `lerConfig`), comentários curtos explicando o porquê, Server Actions do painel sempre embrulhadas em `protegida(area, fn)` (que checa a sessão e a permissão da área e revalida o cache; consultas passam `nivel: "ver"`), páginas do painel abertas com `exigirAcesso(area)`, e configurações em JSON na tabela `configuracoes` (chaves `aviso`, `fidelidade`, `reservas`, `whatsapp`, `home`), lidas com `lerConfig(chave, PADRAO)`.
+Convenções do código: nomes em português (`salvarReserva`, `lerConfig`), comentários curtos explicando o porquê, Server Actions do painel sempre embrulhadas em `protegida(area, fn)` (que checa a sessão e a permissão da área e revalida o cache; consultas passam `nivel: "ver"`), páginas do painel abertas com `exigirAcesso(area)`, e configurações em JSON na tabela `configuracoes` (chaves `aviso`, `fidelidade`, `reservas`, `whatsapp`, `home`, `pixel`), lidas com `lerConfig(chave, PADRAO)`.
 
 Cores do painel: ação em grafite (`primary`), vinho só em pontos de marca (`marca`), e cada área com a sua cor (`secao`, definida por `data-secao` no Shell a partir de `components/admin/nav.ts`). Situação com tons de significado (`Selo tom="positivo|atencao|negativo|info"`). Ações em menus "…" passam por `MenuAcoes` (não modal; ver o comentário lá antes de mudar).
 

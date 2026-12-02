@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Award, Bell, Clock, MapPin, MessageCircle, UserRound, Users, type LucideIcon } from "lucide-react";
+import { ArrowRight, Award, Bell, Clock, MapPin, MessageCircle, Radar, UserRound, Users, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -165,6 +165,7 @@ export default function Configuracoes({
     },
     { href: "/admin/selos", titulo: "Selos", texto: `${resumo.selos} selos para marcar os pratos`, icone: Award, secao: "selos", area: "configuracoes" },
     { href: "/admin/whatsapp", titulo: "WhatsApp", texto: resumo.whatsappAtivo ? "Mensagens automáticas ligadas" : "Mensagens automáticas desligadas", icone: MessageCircle, secao: "whatsapp", area: "configuracoes" },
+    { href: "/admin/configuracoes/pixel", titulo: "Pixel da Meta", texto: resumo.pixelAtivo ? "Ligado: medindo visitas e reservas" : "Desligado", icone: Radar, secao: "pixel", area: "configuracoes" },
     { href: "/admin/configuracoes/conta", titulo: "Minha conta", texto: "Nome, e-mail, senha e aparelhos conectados", icone: UserRound, secao: "conta" },
   ];
 

@@ -39,6 +39,7 @@ import {
   statusDaAlteracao,
   type Turno,
 } from "@/lib/reservas/regras";
+import { eventoPixel } from "@/lib/pixel-eventos";
 import { enderecoLinha, site, whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -397,6 +398,12 @@ export default function ReservaOnline({
     setTimeout(() => ir(proxima), 220);
   }
 
+  /** Primeira escolha da reserva nova: para o Pixel, a pessoa "começou a reservar". */
+  function marcarPessoas() {
+    if (!escolheuPessoas && !alterando) eventoPixel("InitiateCheckout", { content_name: "Reserva" });
+    setEscolheuPessoas(true);
+  }
+
   function voltar() {
     if (indice === 0) return onCancelar?.();
     ir(etapas[indice - 1]);
@@ -467,6 +474,8 @@ export default function ReservaOnline({
   async function confirmar() {
     if (!data || !hora) return;
     if (!online) {
+      // Reserva online pausada: o pedido segue pelo WhatsApp e, para o Pixel, vira um contato.
+      eventoPixel("Contact", { content_name: "Reserva pelo WhatsApp", num_pessoas: pessoas });
       window.open(whatsappLink(mensagemWhats()), "_blank", "noopener");
       return;
     }
@@ -495,7 +504,11 @@ export default function ReservaOnline({
         return;
       }
       if (alterando) onAlterada?.();
-      else router.push(`/reservas/${j.codigo}?nova=1`);
+      else {
+        // O código da reserva vira o id do evento: a mesma reserva nunca conta duas vezes.
+        eventoPixel("Schedule", { content_name: "Reserva", num_pessoas: pessoas }, `reserva-${j.codigo}`);
+        router.push(`/reservas/${j.codigo}?nova=1`);
+      }
     } catch {
       setErro("Sem conexão. Confira a internet e tente de novo.");
     } finally {
@@ -559,7 +572,7 @@ export default function ReservaOnline({
                       ativo={escolheuPessoas && pessoas === q}
                       onClick={() => {
                         setPessoas(q);
-                        setEscolheuPessoas(true);
+                        marcarPessoas();
                         avancarDepois("dia");
                       }}
                       className="aspect-square text-[22px] font-semibold"
@@ -574,7 +587,7 @@ export default function ReservaOnline({
                   ativo={escolheuPessoas && grupoGrande}
                   onClick={() => {
                     setPessoas((p) => Math.max(p, max + 1));
-                    setEscolheuPessoas(true);
+                    marcarPessoas();
                   }}
                   className="mt-3 h-14 w-full"
                 >

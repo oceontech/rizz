@@ -14,6 +14,7 @@ import {
 import { cartaDeVinhos as cartaEstatica, type SecaoCarta, type TipoVinho } from "@/data/vinhos";
 import { bancoConfigurado, sql } from "@/lib/db";
 import type { ImgKey } from "@/lib/images";
+import { PIXEL_PADRAO, type PixelConfig } from "@/lib/pixel";
 import { SELOS_PADRAO, type FormaSelo, type SeloDef, type SimboloSelo } from "@/lib/selos";
 
 /** Tags de cache: o painel invalida estas quando salva. */
@@ -498,6 +499,27 @@ export const avisoDoSite = unstable_cache(
     }
   },
   ["aviso-site"],
+  { tags: [TAGS.config], revalidate: 3600 },
+);
+
+/** Configuração do Pixel da Meta (painel > Configurações > Pixel da Meta). */
+export async function lerPixel(): Promise<PixelConfig> {
+  const c = await lerConfig("pixel", PIXEL_PADRAO);
+  // `lerConfig` mescla só o primeiro nível: as páginas precisam da própria mescla.
+  return { ...c, paginas: { ...PIXEL_PADRAO.paginas, ...c.paginas } };
+}
+
+export const pixelDoSite = unstable_cache(
+  async (): Promise<PixelConfig> => {
+    if (!bancoConfigurado) return PIXEL_PADRAO;
+    try {
+      return await lerPixel();
+    } catch {
+      // Sem banco, o site segue no ar, só sem o Pixel.
+      return PIXEL_PADRAO;
+    }
+  },
+  ["pixel-site"],
   { tags: [TAGS.config], revalidate: 3600 },
 );
 
